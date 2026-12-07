@@ -2,7 +2,7 @@
 /**
  * Plugin Name: STACI Tool
  * Description: Embeds STACI and verifies WordPress sessions for the reverse proxy.
- * Version: 1.4.0
+ * Version: 1.5.0
  */
 
 defined('ABSPATH') || exit;
@@ -68,3 +68,4 @@ function staci_tool_shortcode() {
 add_shortcode('staci_tool', 'staci_tool_shortcode');
 
 require_once __DIR__ . '/logs.php';
+require_once __DIR__ . '/registration-terms.php';
