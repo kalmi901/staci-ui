@@ -54,6 +54,23 @@ Initialization only installs WordPress and its administrator; the plugin and
 page steps above are manual. The four application services keep running;
 `wordpress-init` normally appears as `Exited (0)` in `docker compose ps -a`.
 
+### Registration terms page
+
+Before enabling the updated STACI Tool plugin on a site with public registration,
+publish a WordPress page titled **Terms and Conditions** with the slug
+`terms-and-conditions` and a Shortcode block containing
+`[staci_registration_terms]`. Leave the page public and without a password.
+On an existing site, check for a page with that slug and update it if it already
+serves as the terms page. The shortcode renders the versioned text shipped with
+the plugin.
+
+The standard WordPress registration form and Theme My Login use the same
+required checkbox and server-side validation. Public self-registration is
+unavailable while the terms page is missing, unpublished, password-protected,
+or missing the shortcode. When updating the published text in
+`terms-and-conditions.html`, update `STACI_REGISTRATION_TERMS_VERSION` in
+`registration-terms.php` as part of the same release.
+
 Keep WordPress at the domain root, with its public URL matching `SITE_DOMAIN`.
 The supplied stack relies on WordPress's logged-in cookie reaching
 `/staci-app/`. Do not cache the tool page, `/staci-app/*`, or the authentication
