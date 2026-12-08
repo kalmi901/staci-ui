@@ -64,11 +64,12 @@ On an existing site, check for a page with that slug and update it if it already
 serves as the terms page. The shortcode renders the versioned text shipped with
 the plugin.
 
-The standard WordPress registration form and Theme My Login use the same
-required checkbox and server-side validation. Public self-registration is
+The standard WordPress registration form and Theme My Login both require
+confirmation of the Terms of Use and explicit acceptance of Section 7.
+Both checkboxes are validated server-side. Public self-registration is
 unavailable while the terms page is missing, unpublished, password-protected,
-or missing the shortcode. When updating the published text in
-`terms-and-conditions.html`, update `STACI_REGISTRATION_TERMS_VERSION` in
+or missing the shortcode. When changing the published terms or either checkbox
+statement, update `STACI_REGISTRATION_TERMS_VERSION` in
 `registration-terms.php` as part of the same release.
 
 Keep WordPress at the domain root, with its public URL matching `SITE_DOMAIN`.
